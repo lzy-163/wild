@@ -16,7 +16,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Install Nix
         uses: nixbuild/nix-quick-install-action@v32
@@ -34,3 +34,5 @@ jobs:
           git add flake.lock
           git commit -m "Update nix flake.lock"
           git push -f origin nix_update
+
+# bfp-replay-registration: 51f38fe63405-llm
