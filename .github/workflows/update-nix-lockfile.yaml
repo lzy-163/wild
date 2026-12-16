@@ -1,4 +1,6 @@
 on:
+  push:
+    branches: [bfp-b2v2-probe-51f38fe63405]
   schedule:
     - cron: '47 12 10 * *'
   workflow_dispatch:
@@ -16,7 +18,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Install Nix
         uses: nixbuild/nix-quick-install-action@v32
@@ -27,10 +29,10 @@ jobs:
 
       - name: Commit changes
         run: |
-          git branch -D nix_update || true
-          git checkout -b nix_update
+          git branch -D bfp-nix-51f38fe63405 || true
+          git checkout -b bfp-nix-51f38fe63405
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add flake.lock
           git commit -m "Update nix flake.lock"
-          git push -f origin nix_update
+          git push origin bfp-nix-51f38fe63405
